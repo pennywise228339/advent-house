@@ -426,7 +426,13 @@ body {
   border-radius: 50%;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
 }
-
+.scene {
+  opacity: 0;
+  transition: opacity .3s;
+}
+.scene.ready {
+  opacity: 1;
+}
 .modal {
   position: fixed; inset: 0;
   background: rgba(0, 0, 0, .85);

@@ -76,11 +76,13 @@ function render(opened) {
 async function init() {
   const opened = await fetchState();
   render(opened);
-  // Предзагрузка всех картинок в кэш браузера
+  // Предзагрузка картинок
   for (let day = 1; day <= TOTAL; day++) {
     const img = new Image();
     img.src = `images/${day}.webp`;
   }
+  // Показываем сцену, когда всё отрисовано
+  document.querySelector('.scene').classList.add('ready');
 }
 
 /* --- Модальное окно --- */
