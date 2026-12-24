@@ -47,7 +47,7 @@ function makeCell(day, opened) {
   cell.dataset.day = day;
   cell.innerHTML = `
     <div class="front">${day}</div>
-    <div class="back"><img src="images/${day}.png" alt="День ${day}"></div>
+    <div class="back"><img src="images/${day}.webp" alt="День ${day}"></div>
   `;
   cell.addEventListener('click', async () => {
     if (cell.classList.contains('opened')) {
@@ -76,10 +76,10 @@ function render(opened) {
 async function init() {
   const opened = await fetchState();
   render(opened);
-  // Предзагрузка всех картинок
+  // Предзагрузка всех картинок в кэш браузера
   for (let day = 1; day <= TOTAL; day++) {
     const img = new Image();
-    img.src = `images/${day}.png`; // или .webp
+    img.src = `images/${day}.webp`;
   }
 }
 
@@ -89,7 +89,7 @@ const modalImg = document.getElementById('modal-img');
 const modalClose = document.getElementById('modal-close');
 
 function openModal(day) {
-  modalImg.src = `images/${day}.png`;
+  modalImg.src = `images/${day}.webp`;
   modalImg.alt = `День ${day}`;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
