@@ -6,17 +6,15 @@ const Redis = require('ioredis');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const TOTAL = 31;
+const TOTAL = 30;
 const KEY = 'advent:opened';
 
-// Подключение к Upstash Redis (если переменная задана)
 let redis = null;
 if (process.env.UPSTASH_REDIS_URL) {
   redis = new Redis(process.env.UPSTASH_REDIS_URL);
   redis.on('error', (e) => console.error('Redis error:', e.message));
 }
 
-// Fallback в памяти (если Redis не настроен — для локального запуска)
 let memoryState = Array(TOTAL).fill(false);
 
 async function loadState() {
@@ -62,6 +60,21 @@ app.post('/api/open', async (req, res) => {
   }
 });
 
+app.post('/api/close', async (req, res) => {
+  try {
+    const { day } = req.body;
+    if (!Number.isInteger(day) || day < 1 || day > TOTAL) {
+      return res.status(400).json({ error: 'Invalid day' });
+    }
+    const state = await loadState();
+    state[day - 1] = false;
+    await saveState(state);
+    res.json({ opened: state });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 app.post('/api/reset', async (req, res) => {
   try {
     const state = Array(TOTAL).fill(false);
@@ -72,7 +85,6 @@ app.post('/api/reset', async (req, res) => {
   }
 });
 
-// Раздача frontend
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 app.listen(PORT, () => console.log(`Advent house on http://localhost:${PORT}`));

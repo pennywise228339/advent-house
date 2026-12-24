@@ -1,32 +1,122 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Новогодний домик</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="night-sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
   <div class="snow" aria-hidden="true"></div>
 
-  <main class="house">
-    <!-- Крыша с чердачным окном (день 31) -->
-    <div class="roof">
-      <div class="attic-window cell" data-day="31">
-        <div class="front">31</div>
-        <div class="back"><img src="images/31.png" alt="День 31"></div>
+  <div class="scene">
+    <!-- Заголовок сверху -->
+    <header class="title-wrap">
+      <h1 class="title">
+        Новогодний Календарь
+        <span>для ЗАи</span>
+      </h1>
+    </header>
+
+    <!-- Вся сцена снизу -->
+    <div class="scene-bottom">
+      <div class="house-wrap">
+        <!-- Ёлка слева -->
+        <div class="tree tree-left">
+          <div class="tree-tier tier-1"></div>
+          <div class="tree-tier tier-2"></div>
+          <div class="tree-tier tier-3"></div>
+          <div class="tree-trunk"></div>
+          <div class="tree-lights">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Дом -->
+        <div class="house">
+          <div class="roof">
+            <div class="roof-snow"></div>
+            <div class="chimney"><div class="smoke"></div></div>
+            <div class="gable">
+              <div class="wreath"><div class="wreath-bow"></div></div>
+            </div>
+            <div class="garland roof-garland">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="facade">
+            <div class="walls" id="walls"></div>
+            <div class="garland facade-garland">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="porch">
+            <div class="porch-roof">
+              <div class="garland">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="porch-columns">
+              <div class="column"></div>
+              <div class="column"></div>
+              <div class="column"></div>
+              <div class="column"></div>
+            </div>
+            <div class="porch-railing">
+              <div class="bow"></div>
+              <div class="bow"></div>
+              <div class="bow"></div>
+              <div class="bow"></div>
+            </div>
+            <div class="steps">
+              <div class="step"></div>
+              <div class="step"></div>
+              <div class="step"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ёлка справа -->
+        <div class="tree tree-right">
+          <div class="tree-tier tier-1"></div>
+          <div class="tree-tier tier-2"></div>
+          <div class="tree-tier tier-3"></div>
+          <div class="tree-trunk"></div>
+          <div class="tree-lights">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
       </div>
-      <div class="chimney" aria-hidden="true"></div>
+
+      <!-- Горизонтальная земля -->
+      <div class="ground" aria-hidden="true"></div>
+
+      <!-- Кусты -->
+      <div class="ground-decor">
+        <div class="bush bush-left"><div class="bush-snow"></div></div>
+        <div class="bush bush-right"><div class="bush-snow"></div></div>
+      </div>
     </div>
+  </div>
 
-    <!-- Стены с 30 окнами (дни 1..30) -->
-    <div class="walls" id="walls"></div>
-
-    <!-- Дверь -->
-    <div class="door" aria-hidden="true"></div>
-  </main>
-
-  <button id="reset" class="reset" title="Сбросить прогресс">Сбросить</button>
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" title="Закрыть">×</button>
+      <img id="modal-img" src="" alt="" />
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

@@ -1,5 +1,4 @@
-const TOTAL = 31;
-const WALL_DAYS = 30;
+const TOTAL = 30;
 
 async function fetchState() {
   try {
@@ -27,6 +26,21 @@ async function openDay(day) {
   }
 }
 
+async function closeDay(day) {
+  try {
+    const res = await fetch('/api/close', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ day })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return (await res.json()).opened;
+  } catch (e) {
+    console.warn('Не удалось сохранить закрытие:', e);
+    return null;
+  }
+}
+
 function makeCell(day, opened) {
   const cell = document.createElement('div');
   cell.className = 'cell' + (opened ? ' opened' : '');
@@ -36,9 +50,17 @@ function makeCell(day, opened) {
     <div class="back"><img src="images/${day}.png" alt="День ${day}"></div>
   `;
   cell.addEventListener('click', async () => {
-    if (cell.classList.contains('opened')) return;
+    if (cell.classList.contains('opened')) {
+      // Повторный клик — закрываем обратно цифрой
+      cell.classList.remove('opened');
+      closeModal();
+      await closeDay(day);
+      return;
+    }
+    // Первый клик — открываем, сохраняем, показываем фото в центре
     cell.classList.add('opened');
     await openDay(day);
+    openModal(day);
   });
   return cell;
 }
@@ -46,17 +68,8 @@ function makeCell(day, opened) {
 function render(opened) {
   const walls = document.getElementById('walls');
   walls.innerHTML = '';
-  for (let day = 1; day <= WALL_DAYS; day++) {
+  for (let day = 1; day <= TOTAL; day++) {
     walls.appendChild(makeCell(day, opened[day - 1]));
-  }
-  const attic = document.querySelector('.attic-window');
-  if (attic) {
-    if (opened[30]) attic.classList.add('opened');
-    attic.addEventListener('click', async () => {
-      if (attic.classList.contains('opened')) return;
-      attic.classList.add('opened');
-      await openDay(31);
-    });
   }
 }
 
@@ -65,10 +78,30 @@ async function init() {
   render(opened);
 }
 
-document.getElementById('reset')?.addEventListener('click', async () => {
-  if (!confirm('Сбросить прогресс? Все окна закроются.')) return;
-  await fetch('/api/reset', { method: 'POST' });
-  location.reload();
+/* --- Модальное окно --- */
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const modalClose = document.getElementById('modal-close');
+
+function openModal(day) {
+  modalImg.src = `images/${day}.png`;
+  modalImg.alt = `День ${day}`;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  modalImg.src = '';
+}
+
+if (modalClose) modalClose.addEventListener('click', closeModal);
+if (modal) modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
 });
 
 init();
