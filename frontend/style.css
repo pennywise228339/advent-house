@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b2a4a 0%, #0b1220 70%);
+  color: #fff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+/* Снег */
+.snow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 20%, #fff, transparent);
+  background-size: 300px 300px;
+  animation: snow 14s linear infinite;
+  opacity: .7;
+}
+@keyframes snow {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 0 300px, 0 600px, 0 900px, 0 1200px; }
+}
+
+/* Домик */
+.house {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 95vw);
+}
+
+/* Крыша */
+.roof {
+  position: relative;
+  height: 160px;
+  background: linear-gradient(180deg, #e63946 0%, #b71c1c 100%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.5));
+}
+.attic-window {
+  width: 72px; height: 72px;
+  margin-bottom: 10px;
+}
+.chimney {
+  position: absolute;
+  right: 18%;
+  top: -18px;
+  width: 36px; height: 70px;
+  background: #5a2d0c;
+  border-radius: 4px;
+  box-shadow: inset -4px 0 0 rgba(0,0,0,.25);
+}
+
+/* Стены */
+.walls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding: 16px;
+  background: repeating-linear-gradient(
+    90deg, #8d5524 0 38px, #7a4a1f 38px 40px
+  );
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+/* Дверь */
+.door {
+  position: relative;
+  margin: 0 auto;
+  width: 84px; height: 110px;
+  background: linear-gradient(180deg, #5a2d0c, #3e1f07);
+  border: 4px solid #ffd166;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  margin-top: -4px;
+}
+
+/* Ячейка-окно */
+.cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: #2b1b0e;
+  border: 3px solid #ffd166;
+  perspective: 700px;
+  cursor: pointer;
+  transition: transform .25s;
+  overflow: hidden;
+}
+.cell:hover { transform: scale(1.06); }
+.cell .front, .cell .back {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  transition: transform .6s;
+}
+.cell .front {
+  background: linear-gradient(180deg, #ffe29a, #ffb703);
+  color: #5a2d0c;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+}
+.cell .back { transform: rotateY(180deg); }
+.cell .back img { width: 100%; height: 100%; object-fit: cover; }
+.cell.opened .front { transform: rotateY(180deg); }
+.cell.opened .back { transform: rotateY(0deg); }
+
+/* Сброс */
+.reset {
+  margin-top: 24px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e63946;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  z-index: 1;
+}
+.reset:hover { background: #c62828; }

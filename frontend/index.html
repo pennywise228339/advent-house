@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодний домик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="house">
+    <!-- Крыша с чердачным окном (день 31) -->
+    <div class="roof">
+      <div class="attic-window cell" data-day="31">
+        <div class="front">31</div>
+        <div class="back"><img src="images/31.png" alt="День 31"></div>
+      </div>
+      <div class="chimney" aria-hidden="true"></div>
+    </div>
+
+    <!-- Стены с 30 окнами (дни 1..30) -->
+    <div class="walls" id="walls"></div>
+
+    <!-- Дверь -->
+    <div class="door" aria-hidden="true"></div>
+  </main>
+
+  <button id="reset" class="reset" title="Сбросить прогресс">Сбросить</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
