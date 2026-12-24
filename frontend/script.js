@@ -76,6 +76,11 @@ function render(opened) {
 async function init() {
   const opened = await fetchState();
   render(opened);
+  // Предзагрузка всех картинок
+  for (let day = 1; day <= TOTAL; day++) {
+    const img = new Image();
+    img.src = `images/${day}.png`; // или .webp
+  }
 }
 
 /* --- Модальное окно --- */
